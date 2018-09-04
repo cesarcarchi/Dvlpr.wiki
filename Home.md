@@ -2,5 +2,5 @@
 
 Lista de Proyectos (Wiki)
 
-[DJANGO](Django1.11)
+[DJANGO1.11](Django1.11)
 
