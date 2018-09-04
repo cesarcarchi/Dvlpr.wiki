@@ -1,33 +1,80 @@
 # Guia Basica de DJANGO 1.11
 
-## Primeros Pasos
+## PRIMEROS PASOS
 
+1. Instalamos pip (https://pip.readthedocs.io/en/stable/installing/) seguir las instrucciones del "user".
+```python
+curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+python get-pip.py --user
+```
+2. Instalamos y creamos el **entorno virtual**:
+```python
+pip install virtualenv --user
+virtualenv test_env
+```
+"**test_env**" es el nombre del entorno, este puede cambiar segun nuestro criterio.
+3. Para activar el entorno, entramos a la carpeta del entorno desde consola y ponemos:
+```python
+cd test_env
+source ./bin/activate
+```
+4. Con pip instalamos el [DJANGO](https://www.djangoproject.com/download/) recomendable la LTS. Esta instalacion sera sobre la version 1.11
+```python
+pip install django==1.11
+```
+Si queremos ver q nomas tenemos instalado en nuestro entornovirtual ponemos:
+```python
+pip freeze
+```
+O si solo queremos saber la version de nuestro DJANGO ponemos:
+```python
+python -m django --version
+```
+5. Para crear proyecto de Django, desde la terminal nos ubicamos donde queremos crearlo y una vez ahi ponemos:
+```python
+django-admin startproject prueba1
+```
+6. Para verificar que todo este correcto, corremos el proyecto desde la consola, para ello debemos entrar al proyecto y digitar:
+```python
+python manage.py runserver
+```
+7. Y listo abrimos un navegador y entramos a localhost:8000
 
-~~~~~~~~~ Firts Steps ~~~~~~~~~
+---
 
-1. entramos al entorno virtual. (sino lo creamos con virtualenv y entramos)
-2. Activamos el entorno con (entramos a la carpeta del entorno desde consola y ponemos: source ./bin/activate).
-3. Instalamos pip (https://pip.readthedocs.io/en/stable/installing/) seguir las instrucciones del _user.
-4. Con pip instalamos el django (https://www.djangoproject.com/download/) recomendable la LTS.
-4.1 Si queremos ver q nomas tenemos instalado en nuestro entornovirtual ponemos (pip freeze o python -m django --version)
-5. creamos un Django Project (django-admin startproject prueba1).
-6. Corremos el proyecto para verificar q todo esta bien (entramos al proyecto desde consola y digitamos: python manage.py runserver)
-7. Todo bien!
+## MIGRACIONES
 
-~~~~~~~~~ Migrations ~~~~~~~~~
+Utilizamos las migraciones para comunicar nuestro proyecto con nuestra base de datos y otros modelos.
 
-Las migraciones es como comunicamos nuestro proyecto con nuestra base de datos y otros modelos.
-1. Debemos tener el proyecto sin ejecutar y digitar en conosola ya ubicados en el proyecto (python manage.py migrate).
-2. Todo bien!
+###Pasos para realizar la migracion:
 
-~~~~~~~~~ Super User + Django Management ~~~~~~~~~
+1. Desde la consola, debemos ubicarnos en el proyecto sin ejecutar y digitar:
+```python
+python manage.py migrate
+```
+2. Y Listo!
 
-Django crea nuestro proyecto con una interfaz establecida (http://localhost:8000/admin/login/?next=/admin/)
-Ahora crearemos un superusuario para nuestro proyecto
-1. En consola dentro digitamos (python manage.py createsuperuser) esto nos ira pidiendo el user, e-mail y el pass
-2. Volvemos correr servidor e intentamos loguearnos con nuestro user y pass y entraremos sin ningun problema! (interfaz de superuser).
-2.1 Para cambiar el idioma (en por defecto) entramos a nuestra carpeta y buscamos settings.py y ahi bajamos y cambiamos donde este (LANGUAGE_CODE = 'en-us' -> LANGUAGE_CODE = 'es')
-Recomendacion: inspeccionar las opciones q nos da la interfaz del proyecto como el CRUD de usuarios.
+---
+
+## SUPER USUARIO + DJANGO MANAGEMENT
+
+Nuestro proyecto DJANGO se crea con una interfaz por defecto, para verla ingresamos en nuestro navegador:
+`http://localhost:8000/admin/login/?next=/admin/`
+
+Para crear un super usuario lo hacemos desde la consola:
+
+1. Estando ubicados dentro de nuestro Proyecto digitamos:
+```python
+python manage.py createsuperuser
+```
+Esto nos ira pidiendo el user, e-mail y el pass.
+2. Volvemos correr servidor e intentamos loguearnos con nuestro user y pass y entraremos sin ningun problema!
+! [Interfaz Admin] (/ images / admin.png)
+Formato:! [Alt Texto] (url)
+3. Para cambiar el idioma ("en" por defecto) entramos a nuestra carpeta y buscamos **settings.py** y ahi bajamos y cambiamos donde este:
+`LANGUAGE_CODE = 'en-us'` -> `LANGUAGE_CODE = 'es'`
+
+**Recomendacion:** inspeccionar las opciones que nos da la interfaz del proyecto como el CRUD de usuarios.
 
 ~~~~~~~~~ Eso es todo lo que hago en este proyecto de aqui creo la aplicacion boletin ~~~~~~~~~
 
@@ -50,7 +97,7 @@ ahora se debe registrar la aplicacion creada.
 Se la registra en el settings.py del proyecto, asiq lo abrimos con el editor.
 dentro del archivo buscamos "Installed Apss" y la anadimos al final "recordar la coma al final"
 
-~~~~~~~~~ Creando un Modelo ~~~~~~~~~ 
+~~~~~~~~~ Creando un Modelo ~~~~~~~~~
 
 Documentacion models Django: (https://docs.djangoproject.com/en/1.11/topics/db/models/)
 Con los migrations comunicamos nuestro proyecto con la base de datos
@@ -76,6 +123,5 @@ persona1 = Registrado.objects.create(nombre='Cesar", email='cesar@gmail.com')
 
 #Hasta ahi estaria registrado... ahora iremos al archivo admin de nuestr proyecto
 
-primero importamos nuestro modelo (como esta dentro de la misma aplicacion lo hacemos asi sino cambiaria el directorio): 
+primero importamos nuestro modelo (como esta dentro de la misma aplicacion lo hacemos asi sino cambiaria el directorio):
 from .models import Registrado
-
