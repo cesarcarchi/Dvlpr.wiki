@@ -73,7 +73,7 @@ python manage.py createsuperuser
 * Esto nos ira pidiendo el user, e-mail y el pass.
 
 2. Volvemos a correr el servidor e intentamos loguearnos con nuestro user y pass creados recientemente y entraremos sin ningun problema!
-![Interfaz Admin](../images/admin.png)
+![Interfaz Admin](images/admin.png)
 
 3. Para cambiar el idioma ("en" por defecto) entramos a nuestra proyecto y buscamos **settings.py**, una vez ubicado el archivo, lo abrimos y al final del mismo, buscamos y cambiamos donde la siguiente linea:
 ```
@@ -117,7 +117,7 @@ Dentro de la aplicación, los archivos que mas usaremos son: **admin.py**, **mod
 ## REGISTRAR APLICACIÓN
 
 Una vez creada la aplicación, el siguiente paso es registrarla dentro del proyecto. Para ello, nos dirigimos al archivo **settings.py** y donde diga **"Installed Apps"** al final la agregamos a nuestra aplicacion. ahora se debe registrar la aplicacion creada.
-![Installed Apps](../images/installed_apps.png)
+![Installed Apps](images/installed_apps.png)
 **importante:** no olvidar la coma al final.
 
 ---
@@ -129,7 +129,7 @@ Como se explico anteriormente, las migraciones nos sirven para realizar las comu
 
 * Para crear un modelo, dentro de la aplicación buscamos el **models.py**.
 * Dentro de ese archivo crearemos nuestros modelos.
-![Models.py](../images/models.png)
+![Models.py](images/models.png)
 * **importante:** Siempre que se modifique el modelo, debemos hacer el **migrations**.
 
 ### MIGRATIONS
@@ -145,7 +145,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-![Migrations](../images/migrations_models.png)
+![Migrations](images/migrations_models.png)
 
 
 ~~~~~~~~~ Crear Objetos en el modelo ~~~~~~~~~
