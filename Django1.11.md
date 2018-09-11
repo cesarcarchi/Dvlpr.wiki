@@ -1,8 +1,8 @@
 # Guia Basica de DJANGO 1.11
 
-## PRIMEROS PASOS
+## INSTALACIÓN
 
-1. Instalamos pip (https://pip.readthedocs.io/en/stable/installing/) seguir las instrucciones del "user".
+1. Primero se instala [pip](https://pip.readthedocs.io/en/stable/installing/). Según las instrucciones, para no dejar el sistema en un estado inconsistente se recomienda seguir las instrucciones del "user":
 ```python
 curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
 python get-pip.py --user
@@ -13,20 +13,21 @@ pip install virtualenv --user
 virtualenv test_env
 ```
 "**test_env**" es el nombre del entorno, este puede cambiar segun nuestro criterio.
+
 3. Para activar el entorno, entramos a la carpeta del entorno desde consola y ponemos:
 ```python
 cd test_env
 source ./bin/activate
 ```
-4. Con pip instalamos el [DJANGO](https://www.djangoproject.com/download/) recomendable la LTS. Esta instalacion sera sobre la version 1.11
+4. Con pip instalamos [DJANGO](https://www.djangoproject.com/download/), se recomienda utilizar la version LTS. En este caso utilizaremos la version LTS 1.11.
 ```python
 pip install django==1.11
 ```
-Si queremos ver q nomas tenemos instalado en nuestro entornovirtual ponemos:
+* Si queremos ver que nomas tenemos instalado en nuestro entornovirtual ponemos:
 ```python
 pip freeze
 ```
-O si solo queremos saber la version de nuestro DJANGO ponemos:
+* O si solo queremos saber la version de nuestro DJANGO ponemos:
 ```python
 python -m django --version
 ```
@@ -44,11 +45,11 @@ python manage.py runserver
 
 ## MIGRACIONES
 
-Utilizamos las migraciones para comunicar nuestro proyecto con nuestra base de datos y otros modelos.
+Utilizamos las migraciones para comunicar nuestro proyecto con nuestra base de datos, aplicaciones y otros que vayamos creando modelos.
 
-###Pasos para realizar la migracion:
+### Pasos para realizar la migracion:
 
-1. Desde la consola, debemos ubicarnos en el proyecto sin ejecutar y digitar:
+1. Desde la consola, debemos ubicarnos en el proyecto (debe estar sin ejecutar) y digitar:
 ```python
 python manage.py migrate
 ```
@@ -58,23 +59,43 @@ python manage.py migrate
 
 ## SUPER USUARIO + DJANGO MANAGEMENT
 
-Nuestro proyecto DJANGO se crea con una interfaz por defecto, para verla ingresamos en nuestro navegador:
-`http://localhost:8000/admin/login/?next=/admin/`
+Nuestro proyecto DJANGO se crea con una interfaz por defecto, para verla debemos correr nuestro proyecto desde la consola, y en nuestro navegador dirigirnos a:
+```
+http://localhost:8000/admin/login/?next=/admin/
+
+```
 
 Para crear un super usuario lo hacemos desde la consola:
 
-1. Estando ubicados dentro de nuestro Proyecto digitamos:
+1. Con el servidor detenido, y estando ubicados dentro de nuestro Proyecto digitamos:
 ```python
 python manage.py createsuperuser
 ```
-Esto nos ira pidiendo el user, e-mail y el pass.
-2. Volvemos correr servidor e intentamos loguearnos con nuestro user y pass y entraremos sin ningun problema!
-! [Interfaz Admin] (/ images / admin.png)
-Formato:! [Alt Texto] (url)
-3. Para cambiar el idioma ("en" por defecto) entramos a nuestra carpeta y buscamos **settings.py** y ahi bajamos y cambiamos donde este:
-`LANGUAGE_CODE = 'en-us'` -> `LANGUAGE_CODE = 'es'`
+* Esto nos ira pidiendo el user, e-mail y el pass.
 
-**Recomendacion:** inspeccionar las opciones que nos da la interfaz del proyecto como el CRUD de usuarios.
+2. Volvemos a correr el servidor e intentamos loguearnos con nuestro user y pass creados recientemente y entraremos sin ningun problema!
+! [Interfaz Admin] (../images/ admin.png)
+
+3. Para cambiar el idioma ("en" por defecto) entramos a nuestra proyecto y buscamos **settings.py**, una vez ubicado el archivo, lo abrimos y al final buscamos y cambiamos donde este:
+```
+LANGUAGE_CODE = 'en-us'` -> `LANGUAGE_CODE = 'es'
+```
+
+**Recomendaciones:**
+
+* Inspeccionar todas las opciones que nos da la interfaz del proyecto como el CRUD de usuarios.
+* Abrir el proyecto con un editor de codigo ([VSCode](https://code.visualstudio.com/download), [Atom](https://atom.io/), [Sublime Text](https://www.sublimetext.com/))
+
+[logoVSC]: https://user-images.githubusercontent.com/10379994/31985754-c56b8dba-b998-11e7-9705-a7f984433049.png "VSCODE"
+[logoATM]: https://user-images.githubusercontent.com/10379994/31985754-c56b8dba-b998-11e7-9705-a7f984433049.png "ATOM"
+[logoSUB]: https://user-images.githubusercontent.com/10379994/31985754-c56b8dba-b998-11e7-9705-a7f984433049.png "Sublime Text"
+
+
+| App Web        | Sitio Web    |
+| ------------- |-------------:|
+| Interactua con el USER      | No interactua con el USER |
+| frontend y backend   | Solo frontend      |
+---
 
 ~~~~~~~~~ Eso es todo lo que hago en este proyecto de aqui creo la aplicacion boletin ~~~~~~~~~
 
