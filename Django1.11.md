@@ -90,6 +90,7 @@ LANGUAGE_CODE = 'en-us'` -> `LANGUAGE_CODE = 'es'
 [logoSUB]: https://user-images.githubusercontent.com/10379994/31985754-c56b8dba-b998-11e7-9705-a7f984433049.png "Sublime Text"
 
 **Diferencias entre aplicacion web y sitio web**
+
 | App Web        | Sitio Web    |
 | ------------- |-------------:|
 | Interactua con el USER      | No interactua con el USER |
