@@ -64,7 +64,6 @@ Nuestro proyecto DJANGO se crea con una interfaz por defecto, para verla debemos
 http://localhost:8000/admin/login/?next=/admin/
 
 ```
-
 Para crear un super usuario lo hacemos desde la consola:
 
 1. Con el servidor detenido, y estando ubicados dentro de nuestro Proyecto digitamos:
@@ -74,9 +73,9 @@ python manage.py createsuperuser
 * Esto nos ira pidiendo el user, e-mail y el pass.
 
 2. Volvemos a correr el servidor e intentamos loguearnos con nuestro user y pass creados recientemente y entraremos sin ningun problema!
-! [Interfaz Admin] (../images/ admin.png)
+![Interfaz Admin](../images/admin.png)
 
-3. Para cambiar el idioma ("en" por defecto) entramos a nuestra proyecto y buscamos **settings.py**, una vez ubicado el archivo, lo abrimos y al final buscamos y cambiamos donde este:
+3. Para cambiar el idioma ("en" por defecto) entramos a nuestra proyecto y buscamos **settings.py**, una vez ubicado el archivo, lo abrimos y al final del mismo, buscamos y cambiamos donde la siguiente linea:
 ```
 LANGUAGE_CODE = 'en-us'` -> `LANGUAGE_CODE = 'es'
 ```
@@ -90,46 +89,63 @@ LANGUAGE_CODE = 'en-us'` -> `LANGUAGE_CODE = 'es'
 [logoATM]: https://user-images.githubusercontent.com/10379994/31985754-c56b8dba-b998-11e7-9705-a7f984433049.png "ATOM"
 [logoSUB]: https://user-images.githubusercontent.com/10379994/31985754-c56b8dba-b998-11e7-9705-a7f984433049.png "Sublime Text"
 
-
+**Diferencias entre aplicacion web y sitio web**
 | App Web        | Sitio Web    |
 | ------------- |-------------:|
 | Interactua con el USER      | No interactua con el USER |
-| frontend y backend   | Solo frontend      |
+| frontend y backend (DJANGO, RUBI, etc.)  | Solo frontend      |
+
 ---
 
-~~~~~~~~~ Eso es todo lo que hago en este proyecto de aqui creo la aplicacion boletin ~~~~~~~~~
+## CREAR APLICACION
 
-Recomendacion: abrir el proyecto en un editor de codigo (VSCode, atom, etc).
-Diferencia entre app web y sitio web
-Sitio web : puede ser escrito solo en html
-App Web: es para interactuar con el user... con backend y frontend.
+Una  aplicacion se crea para manejar funciones especificas, por ejemplo ahora crearemos una app boletin la cual solo hara cosas de boletin, si hacemos una app mensajes, esta se encargara de los mensajes.
 
-~~~~~~~~~Crear Aplicacion dentro de nuestro Proyecto ~~~~~~~~~
+Para crear una aplicacion, abrimos la consola, nos ubicamos dentro de nuestr proyecto y digito:
+```
+python manage.py startapp boletin
+```
+Si tenemos el proyecto abierto en un editor de codigo, nos podemos fijar que se han creado varios archivos con la extension .py, estos son archivos python, pero el mas importante, o el que mas destaca es el __init__.py .
 
-CREO APP: dentro del proyecto creo una aplicacion con: (python manage.py startapp boletin)
-#Abrimos boletin en el editor se puede observar que tiene archivos .py pero el q mas destaca es __init__.py
-# __init__.py : si un directorio tiene "init" significa que ese directorio va a ser reconocido como un modulo de python
+**__init__.py** : si un directorio tiene "init" significa que ese directorio va a ser reconocido como un modulo de python.
 
-Admin, modes y views sera donde mas se trabajara.
-ahora se debe registrar la aplicacion creada.
+Dentro de la aplicación, los archivos que mas usaremos son: **admin.py**, **models.py** y **views.py**.
 
-~~~~~~~~~ Registrar Aplicacion dentro del proyecto ~~~~~~~~~
+---
 
-Se la registra en el settings.py del proyecto, asiq lo abrimos con el editor.
-dentro del archivo buscamos "Installed Apss" y la anadimos al final "recordar la coma al final"
+## REGISTRAR APLICACIÓN
 
-~~~~~~~~~ Creando un Modelo ~~~~~~~~~
+Una vez creada la aplicación, el siguiente paso es registrarla dentro del proyecto. Para ello, nos dirigimos al archivo **settings.py** y donde diga **"Installed Apps"** al final la agregamos a nuestra aplicacion. ahora se debe registrar la aplicacion creada.
+![Installed Apps](../images/installed_apps.png)
+**importante:** no olvidar la coma al final.
 
-Documentacion models Django: (https://docs.djangoproject.com/en/1.11/topics/db/models/)
-Con los migrations comunicamos nuestro proyecto con la base de datos
-Con los modelos creaos tablas en nuestra base de datos para guardar obejtos y todos sus atributos
-# Entramos a nuestra aplicacion y buscamos models.py
-# Dentro creamos nuestro primer modelo para la base de datos
-# Siempre q modifiquemos el modelo debemos hacer el migrations
-(VER EL MODELS.PY)
-Ahora haremos el migrations, son 2 pasos: (cerraoms el servidor)
-1. python manage.py makemigrations (busca todos los cambios realizados y los empaqueta para la migracion)
-2. python manage.py migrate (comunica esas modificaciones a la bdd)
+---
+
+## CREAR MODELO
+
+[Documentacion de Django para creacion de modelos](https://docs.djangoproject.com/en/1.11/topics/db/models/)
+Como se explico anteriormente, las migraciones nos sirven para realizar las comunicaciones entre la base de datos y nuestro proyecto, y al momento de crear un modelo, estamos añadiendo una nueva tabla a nuestra base de datos.
+
+* Para crear un modelo, dentro de la aplicación buscamos el **models.py**.
+* Dentro de ese archivo crearemos nuestros modelos.
+![Models.py](../images/models.png)
+* **importante:** Siempre que se modifique el modelo, debemos hacer el **migrations**.
+
+### MIGRATIONS
+
+Son 2 los pasos para realizar el migrations, desde la consola nos ubicamos dentro del proyecto y digitamos:
+
+1. Busca todos los cambios realizados dentro del proyecto y los empaqueta:
+```
+python manage.py makemigrations
+```
+2. Envía los cambios y comunica esas modificaciones a la base de datos del proyecto:
+```
+python manage.py migrate
+```
+
+![Migrations](../images/migrations_models.png)
+
 
 ~~~~~~~~~ Crear Objetos en el modelo ~~~~~~~~~
 
