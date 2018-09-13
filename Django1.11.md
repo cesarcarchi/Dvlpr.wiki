@@ -147,19 +147,36 @@ python manage.py migrate
 
 ![Migrations](images/migrations_models.png)
 
+## CREAR OBJETOS
 
-~~~~~~~~~ Crear Objetos en el modelo ~~~~~~~~~
+Los ***objetos*** son instancias que creamos dentro de nuestra base de datos, como por ejemplo una persona.
+Para explicarlo de mejor manera vamos a crear una persona en nuestra base de datos, lo podemos hacer directamente desde la interfaz de administrador que nos ofrece el proyecto, pero para acostumbrarnos a la consola (y para conocer tambien esta forma) lo haremos utilizando la shell de python. Para ello, desde la consola nos ubicamos dentro de nuestro proyecto y digitamos:
+```
+python manage.py shell
+```
 
-Crearemos objetos para guardarlos en nuestra BDD.
-Una manera de hacerlo es mediante el shell de python.
-Nos ubicamos dentro de nuestro proyecto y en consola digitamos: (python manage.py shell)
-y hacemos una importacion de nuestro modelo: (from boletin.models import Registrado)
-ahora estamos dentro del shell con el modelo importado y podemos crear variables como:
-gente = Registrado.objects.all() "Eso nos va a dar un set de objetos... ahora si escribimos seguido gente 'que es la variable creada' nos dara los elementos q esten dentro de esa variable q por el momento es cero"
-Ahora vamos a guardar una persona:
-persona1 = Registrado.objects.create(nombre='Cesar", email='cesar@gmail.com')
+![Migrations](images/shell_python.png)
 
-#Hasta ahi estaria registrado... ahora iremos al archivo admin de nuestr proyecto
+1. Lo primero que hacemos es importar el modelo que creamos (Registrado que esta dentro de boletin).
+```
+from boletin.models import Registrado
+```
+2. Despues creamos una variable (**gente**) la cual guardara un set de objetos que esten "Registrados".
+```
+gente = Registrado.objects.all()
+```
+3. Ahora para ver que valores almacena la variable creada, solo ponemos el nombre de la variable y mostrara los valores.
+4. Si queremos añadir una persona al **Registro**, lo hacemos con el siguiente comando:
+```
+persona1 = Registrado.objects.create(nombre='Cesar", email='cesar@mail.com')
+```
+* **persona1** es el nombre del objeto, seguido le mandamos los valores que piden en el modelo como son el nombre y el email.
 
-primero importamos nuestro modelo (como esta dentro de la misma aplicacion lo hacemos asi sino cambiaria el directorio):
+Ahora que hemos creado un modelo, debemos añadirlo a nuestro proyecto. Para ellos vamos al archivo **admin.py** de nuestra aplicacion y debajo de donde diga "**Register your models here.**" lo añadimos asi:
+```
 from .models import Registrado
+```
+Ahora ya esta añadido, y si queremos que se muestre ese modelo en nuestra interfaz de admin añadimos lo siguiente:
+```
+admin.site.register(Registrado)
+```
