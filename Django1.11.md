@@ -117,7 +117,9 @@ Dentro de la aplicación, los archivos que mas usaremos son: **admin.py**, **mod
 ## REGISTRAR APLICACIÓN
 
 Una vez creada la aplicación, el siguiente paso es registrarla dentro del proyecto. Para ello, nos dirigimos al archivo **settings.py** y donde diga **"Installed Apps"** al final la agregamos a nuestra aplicacion. ahora se debe registrar la aplicacion creada.
+
 ![Installed Apps](images/installed_apps.png)
+
 **importante:** no olvidar la coma al final.
 
 ---
@@ -125,6 +127,7 @@ Una vez creada la aplicación, el siguiente paso es registrarla dentro del proye
 ## CREAR MODELO
 
 [Documentacion de Django para creacion de modelos](https://docs.djangoproject.com/en/1.11/topics/db/models/)
+
 Como se explico anteriormente, las migraciones nos sirven para realizar las comunicaciones entre la base de datos y nuestro proyecto, y al momento de crear un modelo, estamos añadiendo una nueva tabla a nuestra base de datos.
 
 * Para crear un modelo, dentro de la aplicación buscamos el **models.py**.
@@ -147,9 +150,12 @@ python manage.py migrate
 
 ![Migrations](images/migrations_models.png)
 
+---
+
 ## CREAR OBJETOS
 
 Los ***objetos*** son instancias que creamos dentro de nuestra base de datos, como por ejemplo una persona.
+
 Para explicarlo de mejor manera vamos a crear una persona en nuestra base de datos, lo podemos hacer directamente desde la interfaz de administrador que nos ofrece el proyecto, pero para acostumbrarnos a la consola (y para conocer tambien esta forma) lo haremos utilizando la shell de python. Para ello, desde la consola nos ubicamos dentro de nuestro proyecto y digitamos:
 ```
 python manage.py shell
